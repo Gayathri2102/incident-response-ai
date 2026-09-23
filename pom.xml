@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Parented on spring-boot-starter-parent so later weeks (Kafka, Spring AI,
+        Postgres, etc.) drop in cleanly with managed versions. IMPORTANT: verify
+        this is still a current Spring Boot 3.x version before relying on it —
+        pin the exact version you land on rather than trusting this blindly.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.incidentai</groupId>
+    <artifactId>incident-response-ai</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <name>incident-response-ai</name>
+    <description>AI-assisted incident triage — learning/portfolio project</description>
+
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+    <!--
+        Deliberately NO runtime dependencies yet beyond what spring-boot-starter-parent
+        manages implicitly. Week 1 is domain-only: no Spring context, no Kafka, no DB,
+        no AI provider. Those get added starting Week 3.
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
