@@ -1,0 +1,23 @@
+{
+  "incidentId": "inc-fixture-db-exhaustion-002",
+  "environment": "PRODUCTION",
+  "severity": "CRITICAL",
+  "description": "orders-service unable to acquire database connections, HikariCP pool exhausted",
+  "occurredAt": "2026-09-02T03:11:47Z",
+  "evidence": [
+    {
+      "id": "ev-dbex-002-a",
+      "source": "app-log",
+      "capturedAt": "2026-09-02T03:11:47Z",
+      "sensitivity": "SENSITIVE",
+      "content": "HikariPool-1 - Connection is not available, request timed out after 30000ms. Attempted connection to jdbc:postgresql://orders_svc:Tr0ub4dor&3@prod-db-primary.internal:5432/orders active=20 idle=0 waiting=47"
+    },
+    {
+      "id": "ev-dbex-002-b",
+      "source": "metrics",
+      "capturedAt": "2026-09-02T03:10:30Z",
+      "sensitivity": "INTERNAL",
+      "content": "db_connection_pool_active=20 db_connection_pool_max=20 db_connection_pool_waiting=47 api_error_rate_pct=38.2"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "incidentId": "inc-fixture-crash-001",
+  "environment": "STAGING",
+  "severity": "HIGH",
+  "description": "payment-service pod OOMKilled during peak traffic window",
+  "occurredAt": "2026-09-01T14:22:03Z",
+  "evidence": [
+    {
+      "id": "ev-crash-001-a",
+      "source": "k8s-events",
+      "capturedAt": "2026-09-01T14:22:03Z",
+      "sensitivity": "INTERNAL",
+      "content": "payment-service-7f9d8c-x2n4l: container terminated, reason=OOMKilled, exitCode=137, memory limit=512Mi"
+    },
+    {
+      "id": "ev-crash-001-b",
+      "source": "app-log",
+      "capturedAt": "2026-09-01T14:21:58Z",
+      "sensitivity": "INTERNAL",
+      "content": "java.lang.OutOfMemoryError: Java heap space\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:142)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:145)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:148)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:151)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:154)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:157)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:160)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:163)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:166)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:169)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:172)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:175)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:178)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:181)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:184)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:187)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:190)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:193)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:196)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:199)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:202)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:205)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:208)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:211)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:214)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:217)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:220)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:223)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:226)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:229)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:232)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:235)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:238)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:241)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:244)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:247)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:250)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:253)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:256)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:259)\n\tat com.payments.CheckoutService.processCart(CheckoutService.java:262)"
+    }
+  ]
+}
