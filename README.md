@@ -16,7 +16,8 @@ A distributed Java/Spring Boot system that monitors simulated microservices, det
 
 <!-- Keep this honest and current — this is the section a recruiter checks against your claims below. -->
 
-- [ ] Domain model (Incident, EvidenceRef, IncidentAssessment) — *check this once `mvn test` passes locally*
+- [ ] Domain model (Incident, EvidenceRef, IncidentAssessment) — *Week 1, check once `mvn test` confirms*
+- [ ] Evidence ingestion (redaction, dedup key, JSON fixture normalization) — *Week 2, check once `mvn test` confirms*
 - [ ] Metrics Simulator service — draft exists, not yet wired (needs `MetricEvent` model, Lombok, Spring Kafka)
 - [ ] Anomaly Detector service
 - [ ] Incident Orchestrator service

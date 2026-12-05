@@ -1,0 +1,16 @@
+{
+  "incidentId": "inc-fixture-insufficient-evidence-005",
+  "environment": "PRODUCTION",
+  "severity": "LOW",
+  "description": "customer reported intermittent slow page loads, no corroborating alert fired",
+  "occurredAt": "2026-09-05T11:30:00Z",
+  "evidence": [
+    {
+      "id": "ev-insuff-005-a",
+      "source": "support-ticket",
+      "capturedAt": "2026-09-05T11:30:00Z",
+      "sensitivity": "PUBLIC",
+      "content": "Customer note: \"the dashboard felt slow around 11am, seemed fine a few minutes later, didn't happen again\""
+    }
+  ]
+}

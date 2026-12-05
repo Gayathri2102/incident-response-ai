@@ -1,0 +1,30 @@
+{
+  "incidentId": "inc-fixture-restart-loop-004",
+  "environment": "STAGING",
+  "severity": "HIGH",
+  "description": "notification-worker stuck in CrashLoopBackOff, 8 restarts in 6 minutes",
+  "occurredAt": "2026-09-04T17:02:11Z",
+  "evidence": [
+    {
+      "id": "ev-restart-004-a",
+      "source": "k8s-events",
+      "capturedAt": "2026-09-04T17:02:11Z",
+      "sensitivity": "INTERNAL",
+      "content": "notification-worker-6c8d4-p8xqz: BackOff restarting failed container, restartCount=8, reason=CrashLoopBackOff"
+    },
+    {
+      "id": "ev-restart-004-b",
+      "source": "k8s-events",
+      "capturedAt": "2026-09-04T16:56:40Z",
+      "sensitivity": "INTERNAL",
+      "content": "restart timestamps: 16:56:40, 16:57:12, 16:57:51, 16:58:40, 16:59:55, 17:00:33, 17:01:20, 17:02:11 — interval shrinking, consistent with exponential backoff ceiling reached"
+    },
+    {
+      "id": "ev-restart-004-c",
+      "source": "app-log",
+      "capturedAt": "2026-09-04T17:02:10Z",
+      "sensitivity": "INTERNAL",
+      "content": "Failed to bind to configuration property 'notification.queue.url': required property not set, exiting with status 1"
+    }
+  ]
+}

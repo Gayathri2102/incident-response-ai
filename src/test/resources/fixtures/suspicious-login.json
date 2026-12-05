@@ -1,0 +1,30 @@
+{
+  "incidentId": "inc-fixture-suspicious-login-003",
+  "environment": "PRODUCTION",
+  "severity": "MEDIUM",
+  "description": "repeated failed login attempts followed by a successful login from an unrecognized IP range",
+  "occurredAt": "2026-09-03T09:44:12Z",
+  "evidence": [
+    {
+      "id": "ev-login-003-a",
+      "source": "auth-log",
+      "capturedAt": "2026-09-03T09:44:12Z",
+      "sensitivity": "SENSITIVE",
+      "content": "auth_event=login_success user=svc-admin@internal ip=203.0.113.44 geo=unrecognized session_token=Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtYWRtaW4ifQ.abc123signature"
+    },
+    {
+      "id": "ev-login-003-b",
+      "source": "auth-log",
+      "capturedAt": "2026-09-03T09:43:50Z",
+      "sensitivity": "INTERNAL",
+      "content": "auth_event=login_failed count=6 user=svc-admin@internal ip=203.0.113.44 window=90s"
+    },
+    {
+      "id": "ev-login-003-c",
+      "source": "api-gateway-log",
+      "capturedAt": "2026-09-03T09:44:20Z",
+      "sensitivity": "SENSITIVE",
+      "content": "GET /api/v1/admin/export HTTP/1.1 200 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmMtYWRtaW4ifQ.abc123signature"
+    }
+  ]
+}

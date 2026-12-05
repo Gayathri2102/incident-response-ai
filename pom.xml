@@ -28,11 +28,16 @@
     </properties>
 
     <!--
-        Deliberately NO runtime dependencies yet beyond what spring-boot-starter-parent
-        manages implicitly. Week 1 is domain-only: no Spring context, no Kafka, no DB,
-        no AI provider. Those get added starting Week 3.
+        Week 1: zero runtime dependencies beyond JUnit (pure domain code).
+        Week 2 adds jackson-databind — the first real dependency — needed to parse
+        untrusted-shaped fixture JSON in IncidentNormalizer. Version is managed by
+        spring-boot-starter-parent above, so no explicit version here.
     -->
     <dependencies>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
