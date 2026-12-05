@@ -1,116 +1,90 @@
 # incident-response-ai
 
-> AI-powered production incident detection and root cause analysis system
+> AI-assisted production incident detection and analysis, built on Java, Spring Boot and Kafka.
 
-A distributed Java/Spring Boot system that monitors simulated microservices, detects anomalies in real-time metrics via Kafka, and generates AI-assisted root cause analysis — routing enriched incident reports to Slack. Built as a hands-on learning project to demonstrate safe, production-minded AI integration.
+When something breaks in production, the system detects it with rule-based checks, gathers and redacts the evidence, and gives the on-call developer and manager an AI-assisted analysis: likely causes that cite evidence, confidence, next steps and the matching runbook. **The AI suggests; people decide.** Built as a hands-on project in safe, production-minded AI engineering.
 
 ---
 
 ## Current status
 
-**Stage:** 🟡 _(update weekly — e.g. "Foundation," "Single-provider triage live," "Dual-provider comparison")_
+**Stage:** 🟡 Setup — domain model and evidence ingestion built; service structure and Kafka pipeline next
 
-**Last updated:** _(update this line whenever you touch the README)_
+**Last updated:** December 5, 2026
 
-### What's actually working today
+### What's working today
 
-<!-- Keep this honest and current — this is the section a recruiter checks against your claims below. -->
+- [x] Domain model — `Incident`, `EvidenceRef`, `Hypothesis`, `IncidentAssessment`, `NextStep`, lifecycle rules, with unit tests
+- [x] Evidence ingestion — normalization, secret redaction, stack-trace compression, deduplication key, with unit tests and 5 incident fixtures
+- [x] Threat model (v1) for the ingestion path
+- [ ] Multi-module service structure
+- [ ] Kafka pipeline (metrics → anomalies → incidents)
+- [ ] Metrics simulator and rule-based anomaly detector
+- [ ] AI analysis service (structured output, validation)
+- [ ] Retrieval of past incidents and runbooks (RAG)
+- [ ] Evaluation against known-cause incidents
+- [ ] Human review and approval (Keycloak roles)
+- [ ] Resilience (timeouts, retries, circuit breaker, DLQ)
+- [ ] Observability
 
-- [ ] Domain model (Incident, EvidenceRef, IncidentAssessment) — *Week 1, check once `mvn test` confirms*
-- [ ] Evidence ingestion (redaction, dedup key, JSON fixture normalization) — *Week 2, check once `mvn test` confirms*
-- [ ] Metrics Simulator service — draft exists, not yet wired (needs `MetricEvent` model, Lombok, Spring Kafka)
-- [ ] Anomaly Detector service
-- [ ] Incident Orchestrator service
-- [ ] Incident API service
-- [ ] Kafka event pipeline (metrics → anomalies → incidents)
-- [ ] Claude API integration for RCA generation
-- [ ] PostgreSQL incident storage
-- [ ] Slack notification routing
-- [ ] Resilience (circuit breaker, retries, DLQ)
-- [ ] Observability (Prometheus/Grafana)
-- [ ] Tests (unit / integration)
-
-> **Note on scope:** No AI-driven action is taken automatically anywhere in this system. The AI proposes analysis; any remediation step requires explicit human approval.
+> **Scope note:** no AI-driven action is taken automatically anywhere in this system. The AI proposes analysis; any action requires explicit human approval.
 
 ---
 
 ## Architecture
 
-High-level shape only — see notes below on what's abstracted out.
+![Architecture](docs/architecture.svg)
 
-```
-Metrics Simulator
-        │
-        ▼  (event stream)
-Anomaly Detector
-        │
-        ▼  (event stream)
-Incident Orchestrator ──► AI provider (RCA generation)
-        ├──► Persistence (incident storage)
-        └──► Notification (Slack)
-        │
-        ▼
-Incident API ──► REST (list / inspect / resolve incidents)
-```
+Four services connected by Kafka: a rule-based **anomaly-detector**, an **incident-service** that owns the incident lifecycle and evidence, and a separate **analysis-service** for the AI, so slow or failing AI calls never block detection. Design decisions and trade-offs: [docs/architecture.md](docs/architecture.md).
 
-*Diagram intentionally omits exact ports, topic names, and internal message contracts.*
+Incident lifecycle: `RECEIVED → ANALYSIS_PENDING → ASSESSED / NEEDS_REVIEW / FAILED → CLOSED` ([docs/incident-lifecycle.md](docs/incident-lifecycle.md)).
 
-## Tech Stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
 | Language | Java 17 |
 | Framework | Spring Boot 3.x |
-| Streaming | Apache Kafka |
-| Database | PostgreSQL |
-| Caching | Redis |
-| AI | Claude API |
+| Messaging | Apache Kafka |
+| Database | PostgreSQL + pgvector |
+| AI access | Spring AI, provider-independent (Claude first) |
+| Access control | Keycloak (OIDC) |
 | Resilience | Resilience4j |
-| Observability | Prometheus + Grafana |
-| CI/CD | GitHub Actions |
+| Observability | Micrometer, Prometheus, Grafana |
+| CI | GitHub Actions |
 
-## Engineering approach (high level)
+## Engineering approach
 
-The specific implementation details of these are intentionally not published here while the project is in active development — happy to walk through the design in an interview.
+- **Rules detect, AI analyses.** How a system should behave lives in the team's decisions, so detection uses explicit, versioned rules; the AI only explains what was detected.
+- **Evidence-grounded answers.** Every suggested cause must cite evidence that was actually supplied; answers that don't are rejected.
+- **Untrusted input.** Logs and evidence are treated as data, never instructions, and secrets are redacted before anything reaches an AI provider.
+- **Failure isolation.** The AI is an external dependency and will fail; incidents are still created and stored, and analysis is retried or sent to a dead-letter queue.
+- **Idempotency.** Kafka redelivery must never create duplicate incidents.
 
-- **Idempotency** — duplicate event redelivery from Kafka must never create duplicate incidents.
-- **Resilience** — the AI provider is an external dependency and *will* fail; the system degrades gracefully (incidents still get created and stored without AI-generated RCA) rather than failing outright.
-- **Reliability** — dead-letter handling, distributed job scheduling, and correlation IDs for end-to-end tracing.
+## Quick start
 
-## Quick Start
-
-**Prerequisites:** Docker Desktop, Java 17, Maven
+**Prerequisites:** Java 17, Docker
 
 ```bash
 git clone https://github.com/Gayathri2102/incident-response-ai
 cd incident-response-ai
-docker-compose up -d
-docker-compose ps
+./mvnw test
 ```
 
-_(Expand this section with exact run commands as each service comes online.)_
+_(Run commands for each service will be added as they come online.)_
 
 ---
 
-## 30-second interview summary
-
-**Update this every week.**
-
-> "I'm building a distributed Java/Spring Boot system that detects production anomalies via Kafka and uses AI to generate root cause analysis — routed to Slack, with incidents stored and queryable via a REST API. I'm treating it as a safety-first system: the AI proposes analysis, it never takes automatic action. Right now I'm at the [current stage] — [what's running]. Next up is [next milestone]."
-
 ## Roadmap
 
-**Current phase:** _(update)_
+**Current phase:** Setup
 
 | Phase | What it proves |
 |---|---|
-| 0. Foundation | Domain model, safe inputs, threat model |
-| 1. Single-provider triage | One AI provider producing typed, validated RCA |
-| 2. Dual-provider + evaluation | Two providers compared on the same corpus |
-| 3. Guarded tool use | Read-only diagnostics, prompt-injection defenses, audit trail |
-| 4. Resilience & polish | Failure handling, budgets, recruiter-ready packaging |
-
-Detailed week-by-week planning is kept private during active development.
+| Setup | Service structure, local Kafka and Postgres, one event end to end |
+| Foundations | Reliable structured AI output, prompt design, failure handling, prompt-injection defence |
+| Knowledge | Retrieval of past incidents and runbooks, retrieval quality, evaluation |
+| Production | Tool use with limits, human approval, cost tracking, observability, MCP |
 
 ---
 
