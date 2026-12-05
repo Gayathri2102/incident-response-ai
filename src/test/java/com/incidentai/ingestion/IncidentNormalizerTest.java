@@ -35,7 +35,7 @@ class IncidentNormalizerTest {
         assertEquals("inc-fixture-crash-001", incident.id().value());
         assertEquals(Environment.STAGING, incident.environment());
         assertEquals(Severity.HIGH, incident.severity());
-        assertEquals(Status.NEW, incident.status());
+        assertEquals(Status.RECEIVED, incident.status());
         assertEquals(2, incident.evidence().size());
     }
 

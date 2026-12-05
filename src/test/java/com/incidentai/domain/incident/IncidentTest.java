@@ -15,13 +15,13 @@ class IncidentTest {
 
     private Incident sampleIncident() {
         return new Incident(new IncidentId("inc-1"), Environment.STAGING, Severity.HIGH,
-                Status.NEW, "pod crashloop", Instant.now(), List.of(sampleEvidence()));
+                Status.RECEIVED, "pod crashloop", Instant.now(), List.of(sampleEvidence()));
     }
 
     @Test
     void constructsWithValidFields() {
         Incident incident = sampleIncident();
-        assertEquals(Status.NEW, incident.status());
+        assertEquals(Status.RECEIVED, incident.status());
         assertEquals(1, incident.evidence().size());
     }
 
@@ -29,14 +29,14 @@ class IncidentTest {
     void rejectsBlankDescription() {
         assertThrows(IllegalArgumentException.class, () ->
                 new Incident(new IncidentId("inc-1"), Environment.STAGING, Severity.HIGH,
-                        Status.NEW, "   ", Instant.now(), List.of(sampleEvidence())));
+                        Status.RECEIVED, "   ", Instant.now(), List.of(sampleEvidence())));
     }
 
     @Test
     void rejectsNullEnvironment() {
         assertThrows(NullPointerException.class, () ->
                 new Incident(new IncidentId("inc-1"), null, Severity.HIGH,
-                        Status.NEW, "pod crashloop", Instant.now(), List.of(sampleEvidence())));
+                        Status.RECEIVED, "pod crashloop", Instant.now(), List.of(sampleEvidence())));
     }
 
     @Test
@@ -46,50 +46,69 @@ class IncidentTest {
     }
 
     @Test
-    void newToAnalyzingIsValidTransition() {
-        Incident incident = sampleIncident();
-        Incident analyzing = incident.transitionTo(Status.ANALYZING);
-        assertEquals(Status.ANALYZING, analyzing.status());
+    void receivedToAnalysisPendingIsValidTransition() {
+        Incident pending = sampleIncident().transitionTo(Status.ANALYSIS_PENDING);
+        assertEquals(Status.ANALYSIS_PENDING, pending.status());
     }
 
     @Test
-    void newToResolvedIsRejected() {
+    void receivedCannotSkipAnalysis() {
         Incident incident = sampleIncident();
-        assertThrows(IllegalStateException.class, () -> incident.transitionTo(Status.RESOLVED));
+        assertThrows(IllegalStateException.class, () -> incident.transitionTo(Status.ASSESSED));
+        assertThrows(IllegalStateException.class, () -> incident.transitionTo(Status.CLOSED));
     }
 
     @Test
     void fullHappyPathLifecycle() {
-        Incident incident = sampleIncident()
-                .transitionTo(Status.ANALYZING)
+        Incident assessed = sampleIncident()
+                .transitionTo(Status.ANALYSIS_PENDING)
                 .transitionTo(Status.ASSESSED);
-        assertEquals(Status.ASSESSED, incident.status());
+        assertEquals(Status.ASSESSED, assessed.status());
 
-        Incident resolved = incident.transitionTo(Status.RESOLVED);
-        assertEquals(Status.RESOLVED, resolved.status());
+        Incident closed = assessed.transitionTo(Status.CLOSED);
+        assertEquals(Status.CLOSED, closed.status());
     }
 
     @Test
-    void assessedCanReopenBackToAnalyzing() {
-        Incident assessed = sampleIncident().transitionTo(Status.ANALYZING).transitionTo(Status.ASSESSED);
-        Incident reopened = assessed.transitionTo(Status.REOPENED);
-        assertEquals(Status.REOPENED, reopened.status());
-        assertEquals(Status.ANALYZING, reopened.transitionTo(Status.ANALYZING).status());
+    void untrustworthyAnalysisGoesToNeedsReviewThenClosed() {
+        Incident needsReview = sampleIncident()
+                .transitionTo(Status.ANALYSIS_PENDING)
+                .transitionTo(Status.NEEDS_REVIEW);
+        assertEquals(Status.NEEDS_REVIEW, needsReview.status());
+        assertEquals(Status.CLOSED, needsReview.transitionTo(Status.CLOSED).status());
     }
 
     @Test
-    void resolvedIsTerminal() {
-        Incident resolved = sampleIncident()
-                .transitionTo(Status.ANALYZING)
+    void failedAnalysisCanBeRetried() {
+        Incident failed = sampleIncident()
+                .transitionTo(Status.ANALYSIS_PENDING)
+                .transitionTo(Status.FAILED);
+        assertEquals(Status.ANALYSIS_PENDING, failed.transitionTo(Status.ANALYSIS_PENDING).status());
+    }
+
+    @Test
+    void failedCannotBeClosedWithoutRetry() {
+        Incident failed = sampleIncident()
+                .transitionTo(Status.ANALYSIS_PENDING)
+                .transitionTo(Status.FAILED);
+        assertThrows(IllegalStateException.class, () -> failed.transitionTo(Status.CLOSED));
+    }
+
+    @Test
+    void closedIsTerminal() {
+        Incident closed = sampleIncident()
+                .transitionTo(Status.ANALYSIS_PENDING)
                 .transitionTo(Status.ASSESSED)
-                .transitionTo(Status.RESOLVED);
-        assertThrows(IllegalStateException.class, () -> resolved.transitionTo(Status.ANALYZING));
+                .transitionTo(Status.CLOSED);
+        for (Status target : Status.values()) {
+            assertThrows(IllegalStateException.class, () -> closed.transitionTo(target));
+        }
     }
 
     @Test
     void originalIncidentIsUnchangedAfterTransition() {
         Incident original = sampleIncident();
-        original.transitionTo(Status.ANALYZING);
-        assertEquals(Status.NEW, original.status(), "transitionTo must not mutate the original — records are immutable");
+        original.transitionTo(Status.ANALYSIS_PENDING);
+        assertEquals(Status.RECEIVED, original.status(), "transitionTo must not mutate the original — records are immutable");
     }
 }

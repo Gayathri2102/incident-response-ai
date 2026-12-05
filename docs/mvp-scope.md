@@ -26,7 +26,7 @@ Historical incident (sanitized evidence)
 
 - [ ] `Incident`, `EvidenceRef`, and `IncidentAssessment` exist as typed domain objects (Java records)
 - [ ] Each has unit tests proving invalid states are rejected (e.g. an assessment with no evidence citations, an incident with an invalid severity)
-- [ ] A lifecycle diagram shows valid incident states and transitions (e.g. `NEW → ANALYZING → ASSESSED → RESOLVED`)
+- [ ] A lifecycle diagram shows valid incident states and transitions (`RECEIVED → ANALYSIS_PENDING → ASSESSED / NEEDS_REVIEW / FAILED → CLOSED`)
 - [ ] None of this touches Kafka, the AI API, or the database yet — pure domain code, no external dependencies
 
 ## Why this scoping matters

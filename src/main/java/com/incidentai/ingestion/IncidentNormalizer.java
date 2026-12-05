@@ -61,7 +61,7 @@ public final class IncidentNormalizer {
             }
         }
 
-        return new Incident(id, environment, severity, Status.NEW, description, occurredAt, evidence);
+        return new Incident(id, environment, severity, Status.RECEIVED, description, occurredAt, evidence);
     }
 
     private static String requireText(JsonNode node, String field) {
