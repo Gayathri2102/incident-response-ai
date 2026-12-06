@@ -18,8 +18,8 @@ When something breaks in production, the system detects it with rule-based check
 - [x] Evidence ingestion — normalization, secret redaction, stack-trace compression, deduplication key, with unit tests and 5 incident fixtures
 - [x] Threat model (v1) for the ingestion path
 - [ ] Multi-module service structure
-- [ ] Kafka pipeline (metrics → anomalies → incidents)
-- [ ] Metrics simulator and rule-based anomaly detector
+- [ ] Metrics simulator, Prometheus alert rules and Alertmanager
+- [ ] Alert ingestion and Kafka pipeline (alerts → incidents)
 - [ ] AI analysis service (structured output, validation)
 - [ ] Retrieval of past incidents and runbooks (RAG)
 - [ ] Evaluation against known-cause incidents
@@ -35,7 +35,7 @@ When something breaks in production, the system detects it with rule-based check
 
 ![Architecture](docs/architecture.svg)
 
-Four services connected by Kafka: a rule-based **anomaly-detector**, an **incident-service** that owns the incident lifecycle and evidence, and a separate **analysis-service** for the AI, so slow or failing AI calls never block detection. Design decisions and trade-offs: [docs/architecture.md](docs/architecture.md).
+Detection runs in existing monitoring tools (Prometheus + Alertmanager locally; Datadog or PagerDuty later). Three services connected by Kafka sit on top: **alert-ingestion** turns alerts into a common format, **incident-service** owns the incident lifecycle and evidence, and a separate **analysis-service** handles the AI, so slow or failing AI calls never block anything else. Design decisions and trade-offs: [docs/architecture.md](docs/architecture.md).
 
 Incident lifecycle: `RECEIVED → ANALYSIS_PENDING → ASSESSED / NEEDS_REVIEW / FAILED → CLOSED` ([docs/incident-lifecycle.md](docs/incident-lifecycle.md)).
 
@@ -45,6 +45,7 @@ Incident lifecycle: `RECEIVED → ANALYSIS_PENDING → ASSESSED / NEEDS_REVIEW /
 |---|---|
 | Language | Java 17 |
 | Framework | Spring Boot 3.x |
+| Monitoring | Prometheus + Alertmanager |
 | Messaging | Apache Kafka |
 | Database | PostgreSQL + pgvector |
 | AI access | Spring AI, provider-independent (Claude first) |
@@ -55,7 +56,7 @@ Incident lifecycle: `RECEIVED → ANALYSIS_PENDING → ASSESSED / NEEDS_REVIEW /
 
 ## Engineering approach
 
-- **Rules detect, AI analyses.** How a system should behave lives in the team's decisions, so detection uses explicit, versioned rules; the AI only explains what was detected.
+- **Monitoring detects, AI analyses.** How a system should behave lives in the team's decisions, so detection uses explicit, versioned alert rules in existing monitoring tools; the AI only explains what was detected.
 - **Evidence-grounded answers.** Every suggested cause must cite evidence that was actually supplied; answers that don't are rejected.
 - **Untrusted input.** Logs and evidence are treated as data, never instructions, and secrets are redacted before anything reaches an AI provider.
 - **Failure isolation.** The AI is an external dependency and will fail; incidents are still created and stored, and analysis is retried or sent to a dead-letter queue.

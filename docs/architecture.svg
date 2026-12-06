@@ -1,116 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 630" width="1320" height="630" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 630" width="1520" height="630" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
     <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
     <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d3fb3"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ae"/></marker>
   </defs>
-  <rect width="1320" height="630" fill="#ffffff"/>
+  <rect width="1520" height="630" fill="#ffffff"/>
 
   <text x="30" y="44" font-size="22" font-weight="bold" fill="#1f2937">Incident response AI: architecture</text>
-  <text x="30" y="68" font-size="12" fill="#5b6472">Teal labels are Kafka topics · every event carries a correlation ID · the AI suggests, people decide</text>
+  <text x="30" y="68" font-size="12" fill="#5b6472">Detection runs in existing monitoring tools · teal labels are Kafka topics · every event carries a correlation ID · the AI suggests, people decide</text>
 
-  <text x="30" y="128" font-size="12" letter-spacing="1.5" fill="#0e6b84">SOURCES</text>
-  <text x="1160" y="128" font-size="12" letter-spacing="1.5" fill="#0e6b84">EXTERNAL</text>
+  <text x="30" y="128" font-size="12" letter-spacing="1.5" fill="#0e6b84">SOURCES &amp; MONITORING</text>
+  <text x="1345" y="128" font-size="12" letter-spacing="1.5" fill="#0e6b84">EXTERNAL</text>
 
-  <rect x="205" y="100" width="905" height="320" rx="14" fill="none" stroke="#0e6b84" stroke-width="1.5" stroke-dasharray="7 5"/>
-  <text x="225" y="128" font-size="12" letter-spacing="1.5" fill="#0e6b84">INCIDENT PLATFORM · 4 SERVICES · KAFKA</text>
+  <rect x="395" y="100" width="905" height="320" rx="14" fill="none" stroke="#0e6b84" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="415" y="128" font-size="12" letter-spacing="1.5" fill="#0e6b84">INCIDENT PLATFORM · 3 SERVICES · KAFKA</text>
 
   <!-- sources -->
   <rect x="30" y="150" width="150" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
   <text x="105" y="175" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">metrics-simulator</text>
-  <text x="105" y="195" font-size="12" fill="#5b6472" text-anchor="middle">synthetic metrics</text>
-  <rect x="30" y="290" width="150" height="60" rx="6" fill="#fff" stroke="#9aa3ae" stroke-width="1.3" stroke-dasharray="5 4"/>
-  <text x="105" y="315" font-size="12.5" font-weight="bold" fill="#5b6472" text-anchor="middle">Prometheus · Datadog</text>
-  <text x="105" y="335" font-size="12" fill="#5b6472" text-anchor="middle">later · same adapter</text>
+  <text x="105" y="195" font-size="12" fill="#5b6472" text-anchor="middle">metrics · logs</text>
 
-  <!-- 1 detector -->
-  <rect x="285" y="150" width="150" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
-  <text x="360" y="175" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">anomaly-detector</text>
-  <text x="360" y="195" font-size="12" fill="#5b6472" text-anchor="middle">rules · no AI</text>
-  <text x="360" y="232" font-size="11.5" fill="#5b6472" text-anchor="middle">rule config · versioned</text>
+  <!-- 1 monitoring -->
+  <rect x="220" y="150" width="150" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
+  <text x="295" y="171" font-size="13.5" font-weight="bold" fill="#1f2937" text-anchor="middle">Prometheus +</text>
+  <text x="295" y="187" font-size="13.5" font-weight="bold" fill="#1f2937" text-anchor="middle">Alertmanager</text>
+  <text x="295" y="203" font-size="11.5" fill="#5b6472" text-anchor="middle">alert rules · no AI</text>
+  <text x="295" y="232" font-size="11.5" fill="#5b6472" text-anchor="middle">rules versioned in YAML</text>
 
-  <!-- 2 incident-service -->
-  <rect x="555" y="150" width="220" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
-  <text x="665" y="175" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">incident-service</text>
-  <text x="665" y="195" font-size="12" fill="#5b6472" text-anchor="middle">lifecycle · evidence · API · review</text>
+  <rect x="220" y="290" width="150" height="60" rx="6" fill="#fff" stroke="#9aa3ae" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="295" y="315" font-size="12.5" font-weight="bold" fill="#5b6472" text-anchor="middle">Datadog · PagerDuty</text>
+  <text x="295" y="335" font-size="12" fill="#5b6472" text-anchor="middle">later · same adapter</text>
 
-  <!-- 3 analysis-service -->
-  <rect x="905" y="150" width="180" height="60" rx="6" fill="#e3f2f6" stroke="#0e6b84" stroke-width="1.8"/>
-  <text x="995" y="175" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">analysis-service</text>
-  <text x="995" y="195" font-size="12" fill="#3f4a57" text-anchor="middle">Spring AI · RAG · validation</text>
+  <!-- 2 alert-ingestion -->
+  <rect x="475" y="150" width="150" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
+  <text x="550" y="175" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">alert-ingestion</text>
+  <text x="550" y="195" font-size="12" fill="#5b6472" text-anchor="middle">webhook adapters</text>
+
+  <!-- 3 incident-service -->
+  <rect x="745" y="150" width="220" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
+  <text x="855" y="175" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">incident-service</text>
+  <text x="855" y="195" font-size="12" fill="#5b6472" text-anchor="middle">lifecycle · evidence · API · review</text>
+
+  <!-- 4 analysis-service -->
+  <rect x="1095" y="150" width="180" height="60" rx="6" fill="#e3f2f6" stroke="#0e6b84" stroke-width="1.8"/>
+  <text x="1185" y="175" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">analysis-service</text>
+  <text x="1185" y="195" font-size="12" fill="#3f4a57" text-anchor="middle">Spring AI · RAG · validation</text>
 
   <!-- AI provider -->
-  <rect x="1155" y="150" width="150" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
-  <text x="1230" y="175" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">AI provider</text>
-  <text x="1230" y="195" font-size="12" fill="#5b6472" text-anchor="middle">Claude first · swappable</text>
-  <text x="1230" y="232" font-size="11.5" fill="#5b6472" text-anchor="middle">receives redacted</text>
-  <text x="1230" y="247" font-size="11.5" fill="#5b6472" text-anchor="middle">evidence only</text>
+  <rect x="1345" y="150" width="150" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
+  <text x="1420" y="175" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">AI provider</text>
+  <text x="1420" y="195" font-size="12" fill="#5b6472" text-anchor="middle">Claude first · swappable</text>
+  <text x="1420" y="232" font-size="11.5" fill="#5b6472" text-anchor="middle">receives redacted</text>
+  <text x="1420" y="247" font-size="11.5" fill="#5b6472" text-anchor="middle">evidence only</text>
 
   <!-- DB -->
-  <rect x="610" y="290" width="110" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
-  <text x="665" y="315" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Postgres</text>
-  <text x="665" y="335" font-size="12" fill="#5b6472" text-anchor="middle">incident DB</text>
+  <rect x="800" y="290" width="110" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
+  <text x="855" y="315" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Postgres</text>
+  <text x="855" y="335" font-size="12" fill="#5b6472" text-anchor="middle">incident DB</text>
 
-  <!-- 4 KB -->
-  <rect x="905" y="290" width="180" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
-  <text x="995" y="313" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Knowledge base</text>
-  <text x="995" y="331" font-size="11.5" fill="#5b6472" text-anchor="middle">pgvector · runbooks · system</text>
-  <text x="995" y="345" font-size="11.5" fill="#5b6472" text-anchor="middle">context · past incidents</text>
+  <!-- 5 KB -->
+  <rect x="1095" y="290" width="180" height="60" rx="6" fill="#fff" stroke="#c3cad3" stroke-width="1.5"/>
+  <text x="1185" y="313" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Knowledge base</text>
+  <text x="1185" y="331" font-size="11.5" fill="#5b6472" text-anchor="middle">pgvector · runbooks · system</text>
+  <text x="1185" y="345" font-size="11.5" fill="#5b6472" text-anchor="middle">context · past incidents</text>
 
   <!-- flows -->
-  <line x1="180" y1="180" x2="283" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="213" y="172" font-size="11.5" fill="#0e6b84">metrics.raw</text>
+  <line x1="180" y1="180" x2="218" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="199" y="200" font-size="10.5" fill="#5b6472" text-anchor="middle">scrape</text>
 
-  <line x1="435" y1="180" x2="553" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="495" y="172" font-size="11.5" fill="#0e6b84" text-anchor="middle">anomalies.detected</text>
+  <line x1="370" y1="180" x2="473" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="436" y="172" font-size="11.5" fill="#5b6472" text-anchor="middle">webhook</text>
+  <path d="M370,320 L420,320 L420,195 L473,195" fill="none" stroke="#9aa3ae" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ag)"/>
 
-  <line x1="775" y1="168" x2="903" y2="168" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="840" y="160" font-size="11.5" fill="#0e6b84" text-anchor="middle">incidents.created</text>
-  <line x1="905" y1="192" x2="777" y2="192" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
-  <text x="840" y="208" font-size="11.5" fill="#0e6b84" text-anchor="middle">incidents.analyzed</text>
+  <line x1="625" y1="180" x2="743" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="685" y="172" font-size="11.5" fill="#0e6b84" text-anchor="middle">alerts.received</text>
 
-  <line x1="1085" y1="180" x2="1153" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="965" y1="168" x2="1093" y2="168" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="1030" y="160" font-size="11.5" fill="#0e6b84" text-anchor="middle">incidents.created</text>
+  <line x1="1095" y1="192" x2="967" y2="192" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="1030" y="208" font-size="11.5" fill="#0e6b84" text-anchor="middle">incidents.analyzed</text>
 
-  <line x1="665" y1="210" x2="665" y2="290" stroke="#1f2937" stroke-width="1.6"/>
-  <text x="675" y="255" font-size="11.5" fill="#5b6472">owns</text>
+  <line x1="1275" y1="180" x2="1343" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)"/>
 
-  <line x1="995" y1="212" x2="995" y2="288" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
-  <text x="1005" y="255" font-size="11.5" fill="#5b6472">retrieve</text>
+  <line x1="855" y1="210" x2="855" y2="290" stroke="#1f2937" stroke-width="1.6"/>
+  <text x="865" y="255" font-size="11.5" fill="#5b6472">owns</text>
 
-  <path d="M755,210 L755,385 L995,385 L995,352" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ao)"/>
-  <text x="875" y="404" font-size="11.5" fill="#b45309" text-anchor="middle">confirmed root causes · feedback loop</text>
+  <line x1="1185" y1="212" x2="1185" y2="288" stroke="#1f2937" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="1195" y="255" font-size="11.5" fill="#5b6472">retrieve</text>
 
-  <line x1="30" y1="460" x2="1295" y2="460" stroke="#c3cad3" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <path d="M945,210 L945,385 L1185,385 L1185,352" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ao)"/>
+  <text x="1065" y="404" font-size="11.5" fill="#b45309" text-anchor="middle">confirmed root causes · feedback loop</text>
+
+  <line x1="30" y1="460" x2="1495" y2="460" stroke="#c3cad3" stroke-width="1.2" stroke-dasharray="3 4"/>
   <text x="30" y="498" font-size="12" letter-spacing="1.5" fill="#6d3fb3">PEOPLE &amp; ACCESS</text>
 
   <rect x="30" y="530" width="200" height="60" rx="6" fill="#fff" stroke="#6d3fb3" stroke-width="1.6"/>
   <text x="130" y="555" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Developer · manager</text>
   <text x="130" y="575" font-size="12" fill="#5b6472" text-anchor="middle">on-call team</text>
 
-  <rect x="330" y="530" width="210" height="60" rx="6" fill="#fff" stroke="#6d3fb3" stroke-width="1.6"/>
-  <text x="435" y="555" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Keycloak · OIDC</text>
-  <text x="435" y="575" font-size="12" fill="#5b6472" text-anchor="middle">viewer · responder · approver</text>
+  <rect x="520" y="530" width="210" height="60" rx="6" fill="#fff" stroke="#6d3fb3" stroke-width="1.6"/>
+  <text x="625" y="555" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Keycloak · OIDC</text>
+  <text x="625" y="575" font-size="12" fill="#5b6472" text-anchor="middle">viewer · responder · approver</text>
 
-  <rect x="650" y="530" width="150" height="60" rx="6" fill="#fff" stroke="#6d3fb3" stroke-width="1.6"/>
-  <text x="725" y="555" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Slack</text>
-  <text x="725" y="575" font-size="12" fill="#5b6472" text-anchor="middle">on-call channel</text>
+  <rect x="840" y="530" width="150" height="60" rx="6" fill="#fff" stroke="#6d3fb3" stroke-width="1.6"/>
+  <text x="915" y="555" font-size="14" font-weight="bold" fill="#1f2937" text-anchor="middle">Slack</text>
+  <text x="915" y="575" font-size="12" fill="#5b6472" text-anchor="middle">on-call channel</text>
 
-  <line x1="230" y1="560" x2="328" y2="560" stroke="#6d3fb3" stroke-width="1.6" marker-end="url(#ap)"/>
-  <text x="279" y="552" font-size="11.5" fill="#6d3fb3" text-anchor="middle">sign in</text>
+  <line x1="230" y1="560" x2="518" y2="560" stroke="#6d3fb3" stroke-width="1.6" marker-end="url(#ap)"/>
+  <text x="374" y="552" font-size="11.5" fill="#6d3fb3" text-anchor="middle">sign in</text>
 
-  <path d="M530,530 L530,200 L553,200" fill="none" stroke="#6d3fb3" stroke-width="1.6" marker-end="url(#ap)"/>
-  <text x="520" y="318" font-size="11.5" fill="#6d3fb3" text-anchor="end">REST API · JWT</text>
-  <text x="520" y="334" font-size="11.5" fill="#6d3fb3" text-anchor="end">view · confirm cause ·</text>
-  <text x="520" y="350" font-size="11.5" fill="#6d3fb3" text-anchor="end">approve · audit log</text>
+  <path d="M720,530 L720,200 L743,200" fill="none" stroke="#6d3fb3" stroke-width="1.6" marker-end="url(#ap)"/>
+  <text x="710" y="318" font-size="11.5" fill="#6d3fb3" text-anchor="end">REST API · JWT</text>
+  <text x="710" y="334" font-size="11.5" fill="#6d3fb3" text-anchor="end">view · confirm cause ·</text>
+  <text x="710" y="350" font-size="11.5" fill="#6d3fb3" text-anchor="end">approve · audit log</text>
 
-  <line x1="725" y1="210" x2="725" y2="528" stroke="#6d3fb3" stroke-width="1.6" marker-end="url(#ap)"/>
-  <text x="715" y="500" font-size="11.5" fill="#6d3fb3" text-anchor="end">notify</text>
+  <line x1="915" y1="210" x2="915" y2="528" stroke="#6d3fb3" stroke-width="1.6" marker-end="url(#ap)"/>
+  <text x="905" y="500" font-size="11.5" fill="#6d3fb3" text-anchor="end">notify</text>
 
   <g font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">
-    <circle cx="285" cy="150" r="11" fill="#0e6b84"/><text x="285" y="154">1</text>
-    <circle cx="555" cy="150" r="11" fill="#0e6b84"/><text x="555" y="154">2</text>
-    <circle cx="905" cy="150" r="11" fill="#0e6b84"/><text x="905" y="154">3</text>
-    <circle cx="905" cy="290" r="11" fill="#0e6b84"/><text x="905" y="294">4</text>
-    <circle cx="330" cy="530" r="11" fill="#6d3fb3"/><text x="330" y="534">5</text>
+    <circle cx="220" cy="150" r="11" fill="#0e6b84"/><text x="220" y="154">1</text>
+    <circle cx="475" cy="150" r="11" fill="#0e6b84"/><text x="475" y="154">2</text>
+    <circle cx="745" cy="150" r="11" fill="#0e6b84"/><text x="745" y="154">3</text>
+    <circle cx="1095" cy="150" r="11" fill="#0e6b84"/><text x="1095" y="154">4</text>
+    <circle cx="1095" cy="290" r="11" fill="#0e6b84"/><text x="1095" y="294">5</text>
+    <circle cx="520" cy="530" r="11" fill="#6d3fb3"/><text x="520" y="534">6</text>
   </g>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3OWVhYzJmZC03NzcxLTRhM2UtOWYwMy02NDkxYzUyZjM3ZmUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHZGeGEdp3SszQelHxD1LYUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMWZiMzI5ZC0xN2MyLTQ1ODAtYmZjMC01ZjkwMjNjOGNlMTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNomVjZ05QsSIdLVnavwfTQ5gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggvFlKFMXrdU4+bCRsb2B0UPjyRKOnIqh4j5Vd3z2a6EqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBPG9WmfRoyuTfHVoKPn1QcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILcxezTydFL78bvUurA7bI31gPsyBmfIsTHknOznjFnAZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSI6Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc5ZWFjMmZkLTc3NzEtNGEzZS05ZjAzLTY0OTFjNTJmMzdmZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjcwYjI3MWZkLTlmZTMtNDBjMi05MGJlLWJmOTZjYjQxYWVhMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC8WUoUxet1Tj5sJGxvYHRQ+PJEo6ciqHiPlV3fPZroSqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwunblsUcrqfg3tCnPKDyd9/PlFaU4lFyW+WLhgMj3JmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggkZR9o5HcGGRKGp/YECjWpfUFLvgYhtEDZsUFH7DiQ1x0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQG8ZPzlceAruqavVDQkH9exyZE9Unx3qGJZ5YAFai5HriyMPoCMhbOCijH06m1RYsv3Z4SpnjuW/xthtAqK6pig=</c2pa:manifest></metadata></svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5NjZmODU1Ni1kZWI5LTQzMWMtYTEyMy1hMWQ5NmFhZmQxM2QAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKULb3Xc9FssVofn2ieDpoQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1YTlhOTdjNi0zZDA5LTQxNjItYWIzOC02NTNkZTJiZmI2ODdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoiyJ0pTEqflbwUgGbgXL4nwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggG3NsAq4bBIFYriT0ys+c3rHqDNFG0u+m39y9gtqFbOKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCDCAaGAKgPyCE0Zz441UToAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMjlzC5R3qsY8+JV7JDotuee2Bc2hn1/hvRcrMleHwiTZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSbJZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk2NmY4NTU2LWRlYjktNDMxYy1hMTIzLWExZDk2YWFmZDEzZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjUxYjg0MDVlLWY3N2ItNDZiNi04ZDM1LTJiZjUxMzJiMmFkOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAbc2wCrhsEgViuJPTKz5zeseoM0UbS76bf3L2C2oVs4qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg7PUGuDfzKJpf+MGFzAgWiIrErUY2YN8IZbjrvpvoqh2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggb2hEDWmvPu5hcCfnCfHvMNj9glM2YgcgFWpeMfrtTDB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCjtbud27pAevYvYGtGM4KTsl4Pw26zEQainAnar5dW3IKv+2gl4fgmS65MlvGaJL9ebfJUqoq0Qf4Uirm/ginE=</c2pa:manifest></metadata></svg>

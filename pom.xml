@@ -22,28 +22,15 @@
     <version>0.1.0-SNAPSHOT</version>
     <name>incident-response-ai</name>
     <description>AI-assisted incident triage — learning/portfolio project</description>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>incident-service</module>
+    </modules>
 
     <properties>
         <java.version>17</java.version>
     </properties>
-
-    <!--
-        Week 1: zero runtime dependencies beyond JUnit (pure domain code).
-        Week 2 adds jackson-databind — the first real dependency — needed to parse
-        untrusted-shaped fixture JSON in IncidentNormalizer. Version is managed by
-        spring-boot-starter-parent above, so no explicit version here.
-    -->
-    <dependencies>
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
 
     <build>
         <plugins>

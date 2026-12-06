@@ -8,19 +8,21 @@
 
 **Walkthrough**
 
-1. **anomaly-detector** reads `metrics.raw` and applies our rules. When a rule fires, it publishes `anomalies.detected`.
-2. **incident-service** turns anomalies into one incident, gathers and redacts evidence, saves it, and publishes `incidents.created`.
-3. **analysis-service** retrieves similar past incidents and runbooks, asks the AI, validates the answer, and publishes `incidents.analyzed`.
-4. **Knowledge base** grows from every confirmed root cause (the feedback loop).
-5. **People** sign in through Keycloak, read the report, confirm the cause and approve actions. Slack notifies on-call.
+1. **Prometheus + Alertmanager** scrape the simulator's metrics and apply our alert rules (versioned YAML). When a rule fires, Alertmanager sends a webhook.
+2. **alert-ingestion** receives the webhook, converts it into our internal alert format, and publishes `alerts.received`. Other tools (Datadog, PagerDuty) plug in later as extra adapters.
+3. **incident-service** groups related alerts into one incident, gathers and redacts evidence (each item gets an ID), saves it, and publishes `incidents.created`.
+4. **analysis-service** retrieves similar past incidents and runbooks, asks the AI, validates the answer, and publishes `incidents.analyzed`.
+5. **Knowledge base** grows from every root cause a person confirms (the feedback loop).
+6. **People** sign in through Keycloak, read the report, confirm the cause and approve actions. Slack notifies on-call.
 
 ## Services
 
-| Service | Responsibility | Owns |
+| Component | Responsibility | Owns |
 |---|---|---|
-| metrics-simulator | Emits service metrics (latency, error rate, load). Replaced by real sources later through the same adapter interface. | — |
-| anomaly-detector | Applies our rules to metrics and raises anomalies. No AI. | Rule config |
-| incident-service | Turns anomalies into one incident, gathers and redacts evidence, stores reports, serves the API, handles human review, sends Slack. | Incident DB |
+| metrics-simulator | Emits service metrics and logs. Replaced by real systems later. | — |
+| Prometheus + Alertmanager (existing tools) | Detection: alert rules over metrics; webhook when an alert fires. No AI. | Alert rules (YAML) |
+| alert-ingestion | One adapter per monitoring tool; turns each tool's alert into our internal format and publishes it. | — |
+| incident-service | Groups alerts into one incident, gathers and redacts evidence, stores reports, serves the API, handles human review, sends Slack. | Incident DB |
 | analysis-service | Builds the prompt from evidence + retrieved runbooks and past incidents, calls the AI, validates the answer. | Knowledge base |
 
 ## Key decisions
@@ -28,6 +30,10 @@
 **1. Detection uses rules, not AI.**
 *Why:* how the system should behave (business rules, upstream/downstream load, rate limits) lives in our decisions, not in the model. Rules are explainable and tunable as we learn.
 *Trade-off:* rules miss what we didn't anticipate; statistical detection can be added later.
+
+**1a. Detection runs in existing monitoring tools, not a custom detector.**
+*Why:* in real systems, detection and paging already live in tools like Prometheus/Alertmanager or Datadog. Rebuilding that adds no value; the value of this system is what happens after an alert fires. It also makes the product an intelligence layer on top of existing monitoring, and the same adapter pattern later accepts Datadog or PagerDuty alerts.
+*Trade-off:* less custom stream-processing code in the detection step; Kafka is still used between the platform services.
 
 **2. AI analysis is its own service, behind Kafka.**
 *Why:* AI calls are slow, rate-limited, can fail and cost money. Detection and incident handling never wait for them; failures retry or go to a DLQ without losing the incident.
@@ -43,10 +49,10 @@
 
 **5. Microservices over a monolith.**
 *Why:* isolates the unreliable AI part, gives independent scaling, and shows event-driven design.
-*Trade-off:* more setup, distributed debugging, eventual consistency. Kept to four services; one repo with a shared `contracts` module.
+*Trade-off:* more setup, distributed debugging, eventual consistency. Kept to three platform services (plus the simulator); one repo with a shared `contracts` module.
 
 **6. Kafka, not RabbitMQ.**
-*Why:* replay and ordering. Kafka keeps events, so past incidents can be replayed through a new prompt or model to measure whether the analysis improved; metrics stay ordered per service (key); several consumers can read the same stream later. Same reasoning as the fantasy-team Kafka path at Betr.
+*Why:* replay and ordering. Kafka keeps events, so past incidents can be replayed through a new prompt or model to measure whether the analysis improved; alerts stay ordered per service (key); several consumers can read the same stream later. Same reasoning as the fantasy-team Kafka path at Betr.
 *Trade-off:* RabbitMQ would suit the `incidents.created` → analysis job queue well (per-message acks, delayed retries); running two brokers wasn't worth the extra setup.
 
 **7. Provider-independent AI access.**
