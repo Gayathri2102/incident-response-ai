@@ -2,6 +2,7 @@ package com.incidentai;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.incidentai.config.IncidentServiceProperties;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
@@ -39,6 +40,9 @@ class IncidentServiceApplicationTests {
     @Autowired
     KafkaAdmin kafkaAdmin;
 
+    @Autowired
+    IncidentServiceProperties properties;
+
     @Test
     void healthIsUpWithDatabaseAndKafka() {
         String body = rest.getForObject("/actuator/health", String.class);
@@ -50,9 +54,10 @@ class IncidentServiceApplicationTests {
 
     @Test
     void incidentsCreatedTopicExistsAfterStartup() {
-        var topics = kafkaAdmin.describeTopics("incidents.created");
+        var expected = properties.kafka().incidentsCreated();
+        var topics = kafkaAdmin.describeTopics(expected.name());
 
-        assertThat(topics).containsKey("incidents.created");
-        assertThat(topics.get("incidents.created").partitions()).hasSize(3);
+        assertThat(topics).containsKey(expected.name());
+        assertThat(topics.get(expected.name()).partitions()).hasSize(expected.partitions());
     }
 }
