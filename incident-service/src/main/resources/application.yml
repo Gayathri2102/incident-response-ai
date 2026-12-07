@@ -1,0 +1,30 @@
+# incident-service configuration.
+# Values written as ${NAME:default} come from an environment variable when it
+# is set, and fall back to the local default otherwise. Real secrets must only
+# ever come from environment variables, never from this file.
+
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  application:
+    name: incident-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/incident_db}
+    username: ${DB_USERNAME:incident_user}
+    password: ${DB_PASSWORD:incident_pass}   # local-only default (docker-compose)
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+incident-service:
+  kafka:
+    health-timeout: 3s
+    incidents-created:
+      name: incidents.created
+      partitions: 3
+      replicas: 1
