@@ -35,9 +35,9 @@ When something breaks in production, the system detects it with rule-based check
 
 ![Architecture](docs/architecture.svg)
 
-Detection runs in existing monitoring tools (Prometheus + Alertmanager locally; Datadog or PagerDuty later). Three services connected by Kafka sit on top: **alert-ingestion** turns alerts into a common format, **incident-service** owns the incident lifecycle and evidence, and a separate **analysis-service** handles the AI, so slow or failing AI calls never block anything else. Design decisions and trade-offs: [docs/architecture.md](docs/architecture.md).
+Detection runs in existing monitoring tools (Prometheus + Alertmanager locally; Datadog or PagerDuty later). Three services connected by Kafka sit on top: **alert-ingestion** turns alerts into a common format, **incident-service** owns the incident lifecycle and evidence, and a separate **analysis-service** handles the AI, so slow or failing AI calls never block anything else.
 
-Incident lifecycle: `RECEIVED → ANALYSIS_PENDING → ASSESSED / NEEDS_REVIEW / FAILED → CLOSED` ([docs/incident-lifecycle.md](docs/incident-lifecycle.md)).
+Incident lifecycle: `RECEIVED → ANALYSIS_PENDING → ASSESSED / NEEDS_REVIEW / FAILED → CLOSED`.
 
 ## Tech stack
 
