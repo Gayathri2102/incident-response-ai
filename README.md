@@ -8,16 +8,18 @@ When something breaks in production, the system detects it with rule-based check
 
 ## Current status
 
-**Stage:** 🟡 Setup — domain model and evidence ingestion built; service structure and Kafka pipeline next
+**Stage:** 🟡 Setup — incident-service running on Kafka and Postgres; AI analysis starts next
 
-**Last updated:** December 5, 2026
+**Last updated:** December 8, 2026
 
 ### What's working today
 
 - [x] Domain model — `Incident`, `EvidenceRef`, `Hypothesis`, `IncidentAssessment`, `NextStep`, lifecycle rules, with unit tests
 - [x] Evidence ingestion — normalization, secret redaction, stack-trace compression, deduplication key, with unit tests and 5 incident fixtures
 - [x] Threat model (v1) for the ingestion path
-- [ ] Multi-module service structure
+- [x] Multi-module service structure
+- [x] incident-service running on Spring Boot, connected to Kafka and Postgres, with health checks (including a custom Kafka check) and integration tests using Testcontainers
+- [x] Local infrastructure with Docker Compose: Kafka (KRaft) and Postgres with pgvector
 - [ ] Metrics simulator, Prometheus alert rules and Alertmanager
 - [ ] Alert ingestion and Kafka pipeline (alerts → incidents)
 - [ ] AI analysis service (structured output, validation)
@@ -28,6 +30,10 @@ When something breaks in production, the system detects it with rule-based check
 - [ ] Observability
 
 > **Scope note:** no AI-driven action is taken automatically anywhere in this system. The AI proposes analysis; any action requires explicit human approval.
+
+### About this repository
+
+The code, tests and architecture diagram are public. Detailed design documents, architecture decision records and the threat model are kept private while the project is in active development. If you're a recruiter or hiring manager and would like to see them, or a walkthrough of the design, I'm happy to share: reach me on [LinkedIn](https://linkedin.com/in/gayathri-bala).
 
 ---
 
