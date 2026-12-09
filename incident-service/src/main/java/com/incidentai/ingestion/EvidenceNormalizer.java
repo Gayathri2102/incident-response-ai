@@ -7,10 +7,10 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * Turns RawEvidence into an EvidenceRef: redacts, caps length, computes a
- * content hash for the provenance record. This is the ONLY place raw evidence
- * content should ever be read — everything downstream works with EvidenceRef,
- * which (per Week 1) doesn't hold raw content at all.
+ * Turns RawEvidence into an EvidenceRef: redacts, caps length, and computes a
+ * content hash of the result. This is the ONLY place raw evidence content is
+ * ever read. Raw content never leaves this class; EvidenceRef keeps only the
+ * redacted, bounded content (needed for AI analysis) and its hash.
  */
 public final class EvidenceNormalizer {
 
@@ -35,6 +35,7 @@ public final class EvidenceNormalizer {
                 raw.source(),
                 raw.capturedAt(),
                 raw.sensitivity(),
+                bounded,
                 sha256Hex(bounded),
                 "ingested-and-redacted-by-EvidenceNormalizer"
         );

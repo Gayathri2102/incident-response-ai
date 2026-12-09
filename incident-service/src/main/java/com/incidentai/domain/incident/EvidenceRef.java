@@ -13,6 +13,7 @@ public record EvidenceRef(
         String source,
         Instant capturedAt,
         EvidenceSensitivity sensitivity,
+        String redactedContent,
         String contentHash,
         String provenance
 ) {
@@ -25,6 +26,9 @@ public record EvidenceRef(
         }
         Objects.requireNonNull(capturedAt, "capturedAt is required");
         Objects.requireNonNull(sensitivity, "sensitivity is required");
+        if (redactedContent == null || redactedContent.isBlank()) {
+            throw new IllegalArgumentException("redactedContent must not be blank");
+        }
         if (contentHash == null || contentHash.isBlank()) {
             throw new IllegalArgumentException("contentHash must not be blank");
         }

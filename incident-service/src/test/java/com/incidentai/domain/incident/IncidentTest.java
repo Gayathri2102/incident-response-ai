@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class IncidentTest {
 
     private EvidenceRef sampleEvidence() {
-        return new EvidenceRef("ev-1", "app-log", Instant.now(), EvidenceSensitivity.INTERNAL, "sha256:abc", "collected-by-simulator");
+        return new EvidenceRef("ev-1", "app-log", Instant.now(), EvidenceSensitivity.INTERNAL, "pod restarted", "sha256:abc", "collected-by-simulator");
     }
 
     private Incident sampleIncident() {

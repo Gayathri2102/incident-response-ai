@@ -22,6 +22,25 @@ class EvidenceNormalizerTest {
     }
 
     @Test
+    void keepsRedactedContentWithoutTheSecret() {
+        RawEvidence raw = new RawEvidence("ev-1", "app-log", Instant.EPOCH, EvidenceSensitivity.SENSITIVE, "password=secret1 login ok");
+        EvidenceRef ref = EvidenceNormalizer.normalize(raw);
+
+        assertFalse(ref.redactedContent().contains("secret1"), "the secret must never be kept");
+        assertTrue(ref.redactedContent().contains("[REDACTED]"));
+        assertTrue(ref.redactedContent().contains("login ok"), "the useful, non-secret part is kept");
+    }
+
+    @Test
+    void hashMatchesTheStoredRedactedContent() {
+        RawEvidence raw = new RawEvidence("ev-1", "app-log", Instant.EPOCH, EvidenceSensitivity.SENSITIVE, "password=secret1 login ok");
+        EvidenceRef ref = EvidenceNormalizer.normalize(raw);
+
+        assertEquals(sha256(ref.redactedContent()), ref.contentHash(),
+                "the hash must be a fingerprint of exactly the content we keep");
+    }
+
+    @Test
     void producesDifferentHashForRedactedVsRawContent() {
         // Two RawEvidence with different secrets but otherwise identical content should
         // normalize to the SAME hash, because the secret gets redacted before hashing —
@@ -44,9 +63,10 @@ class EvidenceNormalizerTest {
         RawEvidence raw = new RawEvidence("ev-1", "app-log", Instant.now(), EvidenceSensitivity.INTERNAL, longContent.toString());
         EvidenceRef ref = EvidenceNormalizer.normalize(raw);
 
-        // We can't inspect the compressed content directly (EvidenceRef doesn't store it —
-        // by design, per Week 1), but we CAN prove it differs from the hash of the raw
-        // uncompressed content, which shows compression actually happened before hashing.
+        // The kept content is the compressed version: fewer lines than the original 60,
+        // and its hash differs from the hash of the uncompressed content.
+        long keptLines = ref.redactedContent().lines().count();
+        assertTrue(keptLines < 60, "long content must be compressed before it is kept");
         assertNotEquals(sha256(longContent.toString()), ref.contentHash());
     }
 
