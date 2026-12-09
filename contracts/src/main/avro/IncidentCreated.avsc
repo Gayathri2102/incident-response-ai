@@ -1,0 +1,37 @@
+{
+  "type": "record",
+  "name": "IncidentCreated",
+  "namespace": "com.incidentai.contracts.events",
+  "doc": "Published by incident-service when a new incident is created. Key: incidentId. Compatibility: BACKWARD.",
+  "fields": [
+    {"name": "eventId", "type": "string", "doc": "Unique per event; consumers use it to skip duplicates."},
+    {"name": "correlationId", "type": "string", "doc": "Traces one incident across services."},
+    {"name": "occurredAt", "type": {"type": "long", "logicalType": "timestamp-millis"}, "doc": "When this event was published."},
+    {"name": "incident", "type": {
+      "type": "record",
+      "name": "IncidentData",
+      "fields": [
+        {"name": "incidentId", "type": "string"},
+        {"name": "environment", "type": {"type": "enum", "name": "Environment",
+          "symbols": ["UNKNOWN", "DEV", "STAGING", "PRODUCTION"], "default": "UNKNOWN"}},
+        {"name": "severity", "type": {"type": "enum", "name": "Severity",
+          "symbols": ["UNKNOWN", "LOW", "MEDIUM", "HIGH", "CRITICAL"], "default": "UNKNOWN"}},
+        {"name": "description", "type": "string"},
+        {"name": "detectedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}, "doc": "When the incident happened."},
+        {"name": "evidence", "type": {"type": "array", "items": {
+          "type": "record",
+          "name": "EvidenceData",
+          "fields": [
+            {"name": "evidenceId", "type": "string"},
+            {"name": "source", "type": "string"},
+            {"name": "capturedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+            {"name": "sensitivity", "type": {"type": "enum", "name": "EvidenceSensitivity",
+              "symbols": ["UNKNOWN", "PUBLIC", "INTERNAL", "SENSITIVE"], "default": "UNKNOWN"}},
+            {"name": "redactedContent", "type": "string", "doc": "Already redacted and bounded; never raw."},
+            {"name": "contentHash", "type": "string", "doc": "SHA-256 of redactedContent."}
+          ]
+        }}}
+      ]
+    }}
+  ]
+}
