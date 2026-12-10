@@ -96,7 +96,7 @@ class IncidentCreatedCompatibilityTest {
     @Test
     void removingFieldIsAcceptedUnderBackward() throws Exception {
         // A new consumer simply ignores the extra field in old messages, so BACKWARD allows this.
-        // But an OLD consumer would break if the producer upgraded first: see the open decision on compatibility mode.
+        // But an OLD consumer would break if the producer upgraded first, so consumers upgrade first (decision 32).
         List<Schema.Field> fields = copyOfFields();
         fields.removeIf(f -> f.name().equals("correlationId"));
 
