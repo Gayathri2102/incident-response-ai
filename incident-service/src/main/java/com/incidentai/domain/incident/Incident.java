@@ -15,7 +15,7 @@ public record Incident(
         Severity severity,
         Status status,
         String description,
-        Instant occurredAt,
+        Instant detectedAt,
         List<EvidenceRef> evidence
 ) {
     public Incident {
@@ -26,7 +26,7 @@ public record Incident(
         if (description == null || description.isBlank()) {
             throw new IllegalArgumentException("description must not be blank");
         }
-        Objects.requireNonNull(occurredAt, "occurredAt is required");
+        Objects.requireNonNull(detectedAt, "detectedAt is required");
         evidence = evidence == null ? List.of() : List.copyOf(evidence);
     }
 
@@ -38,6 +38,6 @@ public record Incident(
         if (!Status.canTransition(this.status, newStatus)) {
             throw new IllegalStateException("Cannot transition from " + status + " to " + newStatus);
         }
-        return new Incident(id, environment, severity, newStatus, description, occurredAt, evidence);
+        return new Incident(id, environment, severity, newStatus, description, detectedAt, evidence);
     }
 }

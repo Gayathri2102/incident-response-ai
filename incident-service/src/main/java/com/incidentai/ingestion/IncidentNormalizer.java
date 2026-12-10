@@ -44,7 +44,8 @@ public final class IncidentNormalizer {
         Environment environment = Environment.valueOf(requireText(root, "environment"));
         Severity severity = Severity.valueOf(requireText(root, "severity"));
         String description = requireText(root, "description");
-        Instant occurredAt = Instant.parse(requireText(root, "occurredAt"));
+        // The source alert calls it "occurredAt"; in our model it is when the incident was detected.
+        Instant detectedAt = Instant.parse(requireText(root, "occurredAt"));
 
         List<com.incidentai.domain.incident.EvidenceRef> evidence = new ArrayList<>();
         JsonNode evidenceNode = root.get("evidence");
@@ -61,7 +62,7 @@ public final class IncidentNormalizer {
             }
         }
 
-        return new Incident(id, environment, severity, Status.RECEIVED, description, occurredAt, evidence);
+        return new Incident(id, environment, severity, Status.RECEIVED, description, detectedAt, evidence);
     }
 
     private static String requireText(JsonNode node, String field) {
